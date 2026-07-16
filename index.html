@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUBBY CREATION MACHINE v1.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Full-screen CRT Glass Effects -->
+    <div class="glass-reflection"></div>
+    <div class="noise-overlay"></div>
+    <div class="crt-overlay"></div>
+    <div class="vignette"></div>
+    
+    <!-- Glitch bar effects -->
+    <div class="glitch-bar bar1"></div>
+    <div class="glitch-bar bar2"></div>
+    <div class="glitch-bar bar3"></div>
+
+    <!-- Left Menu Panel -->
+    <div class="left-controls">
+        <button id="menuBtn" class="menu-btn">☰</button>
+    </div>
+
+    <!-- Language Selector Panel -->
+    <div class="lang-selector">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+    </div>
+    
+    <div class="container">
+        <div class="layout">
+            <!-- Left panel: creator interface -->
+            <div class="left-panel">
+                <div class="main-frame">
+                    <div class="header">
+                        <pre id="asciiBanner" class="ascii-banner"></pre>
+                    </div>
+                    
+                    <div class="separator">==========</div>
+                    
+                    <div id="input-section" class="input-section">
+                        <div class="input-group">
+                            <label for="nameInput" data-i18n="inputLabel">INPUT:</label>
+                            <input type="text" id="nameInput" placeholder="[Enter Name]" autocomplete="off" autofocus>
+                            <button id="randomNameBtn" class="terminal-btn-sm" data-i18n="randomNameBtn">RANDOM NAME</button>
+                        </div>
+                        <div class="separator">==========</div>
+                        <button id="generateBtn" class="terminal-btn" data-i18n="executeBtn">EXECUTE GENESIS</button>
+                    </div>
+
+                    <div id="output-section" class="output-section hidden">
+                        <!-- Output will go here -->
+                    </div>
+                </div>
+
+                <div id="systemGreeting" class="system-greeting" data-i18n="greeting">
+                    &gt;&gt; SYSTEM: H E L L O   L I T T L E  O N E !
+                </div>
+            </div>
+
+            <!-- Right panel: archive window -->
+            <div class="right-panel">
+                <div class="archive-frame">
+                    <div id="archiveHeader" class="archive-header" data-i18n="archiveTitle">[ARCHIVE GENERATION]</div>
+                    <div class="separator">==========</div>
+                    <div id="archiveList" class="archive-list">
+                        <!-- List entries populated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for archived entity profiles -->
+    <div id="modalContainer" class="modal-container">
+        <div class="modal-frame">
+            <div class="modal-header">
+                <span id="modalTitle" data-i18n="modalTitle">[ARCHIVED PROFILE]</span>
+                <button id="closeModalBtn" class="close-btn">X</button>
+            </div>
+            <div class="separator">==========</div>
+            <div id="modalContent" class="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Hamburger Info Menu Modal -->
+    <div id="infoMenuContainer" class="modal-container">
+        <div class="modal-frame">
+            <div class="modal-header">
+                <span id="infoMenuTitle" data-i18n="infoMenuTitle">[HELP]</span>
+                <button id="closeMenuBtn" class="close-btn">X</button>
+            </div>
+            <div class="separator">==========</div>
+            <div class="modal-content" style="font-size: 0.8rem; line-height: 1.25;">
+                <div style="margin-bottom: 5px;">
+                    <div style="color: var(--crt-bright-green); font-weight: bold; margin-bottom: 2px;" data-i18n="tutorialHeader">1. MINI-TUTORIAL</div>
+                    <div id="infoTutorialText" style="white-space: pre-wrap;"></div>
+                </div>
+                <div style="margin-bottom: 5px;">
+                    <div style="color: var(--crt-bright-green); font-weight: bold; margin-bottom: 2px;" data-i18n="authorHeader">2. AUTHOR</div>
+                    <div id="infoAuthorText" style="white-space: pre-wrap;"></div>
+                </div>
+                <div style="margin-bottom: 5px;">
+                    <div style="color: var(--crt-bright-green); font-weight: bold; margin-bottom: 2px;" data-i18n="aboutHeader">3. ABOUT THE GENERATOR</div>
+                    <div id="infoAboutText" style="white-space: pre-wrap;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
